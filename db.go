@@ -12,7 +12,6 @@ var db *sql.DB
 
 func init() {
 	var err error
-	// vulnerability - hardcoded secret - db password
 	db, err = sql.Open("mysql", "user:password@tcp(db)/vulngo")
 
 	if err != nil {
@@ -37,7 +36,6 @@ func readAlbumsFromDB() []album {
 }
 
 func writeAlbumToDB(album album) (status bool) {
-	// vulnerability - sqli
 	query := fmt.Sprintf("INSERT INTO ALBUM(title, artist, price) VALUES('%s','%s',%f)", album.Title, album.Artist, album.Price)
 	fmt.Println("query = " + query)
 	_, err := db.Exec(query)
@@ -50,7 +48,6 @@ func writeAlbumToDB(album album) (status bool) {
 }
 
 func readByIDFromDB(id string) (album album, err error) {
-	// vulnerability - sqli
 	query := fmt.Sprintf("SELECT * from ALBUM WHERE ID = %v", id)
 	fmt.Println("query = " + query)
 	rows, err := db.Query(query)

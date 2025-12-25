@@ -14,7 +14,6 @@ func getTime(w http.ResponseWriter, r *http.Request) {
 	var err error
 	if isFormatSet {
 		log.Println("format: " + format)
-		// vulnerability - RCE - OS Command Injection
 		out, err = exec.Command("sh", "-c", "date "+format).Output()
 	} else {
 		out, err = exec.Command("sh", "-c", "date").Output()

@@ -26,7 +26,6 @@ func getLicenseNames(w http.ResponseWriter, r *http.Request) {
 }
 
 func getLicenseText(h httpHelper, filename string) {
-	// vulnerability - LFI
 	filePath := path.Join(licenseFolder, filename)
 	log.Println("filePath: " + filePath)
 	err := h.WriteFile(filePath)

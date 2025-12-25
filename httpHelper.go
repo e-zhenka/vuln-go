@@ -6,10 +6,6 @@ import (
 	"os"
 )
 
-// create custom helper functions since some SAST tools might not support
-// the specific http library such as gin that we use
-// this ensure that we use basic constucts of the language so that SAST tools
-// that do not actually build the application can still find vulnerabilities
 type httpHelper struct {
 	w http.ResponseWriter
 	r *http.Request
